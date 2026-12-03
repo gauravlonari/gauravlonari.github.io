@@ -94,6 +94,6 @@ working tree. Commit only when the author says so; push and deploy only on expli
 Author reviewed two variants and chose **B, the shipping log**: no card or sidebar; compact header;
 one-sentence lede; a reverse-chronological rail of dated entries whose before → after number is
 the visual, with case-study text folded under entries as native `<details>`. Zero client JavaScript
-files; theme toggle is an inline script. Variant A (member card) is kept at `/a` with `noindex`.
+files; theme toggle is an inline script. Variant A (member card) was kept at `/a` until 2026-12-04, then removed.
 Palette for B: paper `#F7F8FA` / ink `#0F172A` / muted `#4B5567` / rule `#DDE1E8` / accent green
 `#0E8A5F` (dark: `#0F172A` / `#EEF2F7` / `#A5AFC0` / `#26314A` / `#3DDC97`). Classroom photo unused.
