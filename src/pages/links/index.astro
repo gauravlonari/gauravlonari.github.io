@@ -2,14 +2,22 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '../../styles/links.css';
 import Card from '../../components/links/Card.astro';
-import { profile, sections, share, socials } from '../../data/links-page';
+import cache from '../../data/links-cache.json';
+import { profile, sections, share, socials, youtubeChannelId } from '../../data/links-page';
+import { loadFeeds } from '../../lib/links/load-feeds';
 import { visibleSections } from '../../lib/links/visible';
 
 // gauravlonari.github.io/links: the Instagram bio page. Its own look; it
 // shares nothing with the portfolio, and the portfolio never links here.
 const site = 'https://gauravlonari.github.io';
 const url = `${site}/links/`;
-const shown = visibleSections(sections);
+const feeds = await loadFeeds({ env: process.env, fetchFn: fetch, cache, channelId: youtubeChannelId });
+const shown = visibleSections(sections).map((section) => ({
+  ...section,
+  cards: section.cards.map((card) =>
+    card.type === 'video' && feeds.video ? { ...card, title: feeds.video.title, href: feeds.video.url } : card
+  ),
+}));
 const updated = new Date().toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 let i = 0;
 const next = () => ++i;
@@ -47,7 +55,7 @@ const next = () => ++i;
         <>
           <h2 class="sec in" style={`--i:${i}`}>{section.title}</h2>
           <div class="bento">
-            {section.cards.map((card) => <Card card={card} index={next()} />)}
+            {section.cards.map((card) => <Card card={card} index={next()} levels={feeds.contributions} />)}
           </div>
         </>
       ))}

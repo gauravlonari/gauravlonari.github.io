@@ -213,6 +213,9 @@ export const socials: Social[] = [
   { id: 'github', label: 'GitHub', href: 'https://github.com/gauravlonari', icon: '/links/icons/github.svg' },
 ];
 
+/** The channel the latest-video card reads (YouTube channel id, UC…); empty = no fetch. */
+export const youtubeChannelId = '';
+
 /** The link-preview image's art, and the page's description. */
 export const share = {
   image: gatebreakFeature,
