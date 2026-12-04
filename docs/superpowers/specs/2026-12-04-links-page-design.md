@@ -111,7 +111,7 @@ below bounds it.
 |---|---|---|---|
 | top | Name, one line, initials badge | header | No photo, by the owner's choice: a coral rounded-square "GL" badge, tilted -4°, in the language of the game icons. |
 | Games | Hanging Key Studios, Gatebreak, Kodebaaz | studio, wide | Game rows over their own gameplay, faded. Names in English. Both rows open the studio's English game pages (`/gatebreak`, `/kodebaaz/en`), each with "See it". |
-| Games | Help Gatebreak reach the Play Store | tester, wide, coral | Two steps: Google Group, then the Play testing link. The only beta call to action on the page. |
+| Games | Help Kodebaaz reach the Play Store | tester, wide, coral | Two steps: join the tester Google Group, then Kodebaaz's Play testing opt-in (`play.google.com/apps/testing/com.hangingkeystudios.kodebaaz`). The group is the shared `gatebreak-testers` group until Kodebaaz has its own (its Play Console guide says to reuse it). The only beta call to action on the page. |
 | Games | All my games on Google Play | play-dev, wide | **Hidden.** |
 | Videos | Latest video | video, wide, media | **Section hidden.** Filled at build time from the channel's RSS feed once shown. |
 | Videos | Subscribe · Pinned reel | tile, half, cream / surface | **Section hidden.** Subscribe uses `?sub_confirmation=1`. |
@@ -254,3 +254,4 @@ Each part is one PR to keep Vercel deploys down.
 ## Needed from the owner before launch
 
 - The pinned reel's URL, when the Videos section is shown.
+- Confirm Kodebaaz's closed test uses the shared tester group, or send its own group link.
