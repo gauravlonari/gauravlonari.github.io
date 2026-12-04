@@ -110,7 +110,7 @@ below bounds it.
 | Section | Card | Type, size, look | Notes |
 |---|---|---|---|
 | top | Name, "Engineer by day. Creator by Night." (owner's wording, verbatim), initials badge | header | No photo, by the owner's choice: a coral rounded-square "GL" badge, tilted -4°, in the language of the game icons. |
-| Games | Hanging Key Studios, Gatebreak, Kodebaaz | studio, wide | Game rows over their own gameplay, faded. Names in English. Both rows open the studio's English game pages (`/gatebreak`, `/kodebaaz/en`), each with "See it". |
+| Games | Hanging Key Studios, Gatebreak, Kodebaaz | studio, wide | Game rows over their own gameplay, faded. Names in English. Both rows open the studio's English game pages (`/gatebreak`, `/kodebaaz`), each with "See it". |
 | Games | Help Kodebaaz reach the Play Store | tester, wide, coral | Two steps: join the tester Google Group, then Kodebaaz's Play testing opt-in (`play.google.com/apps/testing/com.hangingkeystudios.kodebaaz`). The group is the studio's one group for all testers, `hangingkeystudio-testers@googlegroups.com` (`https://groups.google.com/g/hangingkeystudio-testers`). The only beta call to action on the page. |
 | Games | All my games on Google Play | play-dev, wide | **Hidden.** |
 | Videos | Latest video | video, wide, media | **Section hidden.** Filled at build time from the channel's RSS feed once shown. |
