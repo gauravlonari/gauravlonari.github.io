@@ -23,8 +23,8 @@ with the portfolio, and the portfolio never links to it.
 - One page at `https://gauravlonari.github.io/links`, fast in Instagram's in-app browser.
 - Content comes from one typed data file; adding or editing a card is a data edit, while every
   card keeps its own designed look (no single fixed card template).
-- Games are one section. Cards, in order, as in the mock: details, Games, Videos, A cause I
-  support, Work, Find me on, footer.
+- Games are one section. Visible sections, in order, as in the mock: details, Games, A cause I
+  support, Work, Find me on, footer. Videos and some cards exist in data but are hidden for now.
 - English only (the Marathi switch was dropped); game names in English. Light and dark, following
   the phone.
 - Self-hosted analytics into the psyMing backend, readable in a psyMing "Links" app and through
@@ -92,9 +92,10 @@ below bounds it.
     size: 'half' | 'wide';
     look?: 'surface' | 'cream' | 'coral' | 'cause' | 'media';
     href?: string;
+    hidden?: boolean;        // kept in data, not rendered (and not tracked)
     // plus the fields each type needs (title, sub, icon, media, games[], steps[], ...)
   };
-  type Section = { id: string; title: Text; cards: Card[] };
+  type Section = { id: string; title: Text; hidden?: boolean; cards: Card[] };
   ```
 
   Each `type` is one Astro component under `src/components/links/`. A new kind of card means a new
@@ -108,17 +109,18 @@ below bounds it.
 
 | Section | Card | Type, size, look | Notes |
 |---|---|---|---|
-| top | Name, one line, photo, "Now building…" line | header | Photo slot until the owner sends one. |
-| Games | Hanging Key Studios, Gatebreak, Kodebaaz | studio, wide | Game rows over their own gameplay, faded. Names in English. |
+| top | Name, one line, initials badge | header | No photo, by the owner's choice: a coral rounded-square "GL" badge, tilted -4°, in the language of the game icons. |
+| Games | Hanging Key Studios, Gatebreak, Kodebaaz | studio, wide | Game rows over their own gameplay, faded. Names in English. Both rows open the studio's English game pages (`/gatebreak`, `/kodebaaz/en`), each with "See it". |
 | Games | Help Gatebreak reach the Play Store | tester, wide, coral | Two steps: Google Group, then the Play testing link. The only beta call to action on the page. |
-| Games | All my games on Google Play | play-dev, wide | Hidden until a developer-page URL is set in data. |
-| Videos | Latest video | video, wide, media | Filled at build time from the channel's RSS feed. |
-| Videos | Subscribe · Pinned reel | tile, half, cream / surface | Subscribe uses `?sub_confirmation=1`. Reel URL from data. |
+| Games | All my games on Google Play | play-dev, wide | **Hidden.** |
+| Videos | Latest video | video, wide, media | **Section hidden.** Filled at build time from the channel's RSS feed once shown. |
+| Videos | Subscribe · Pinned reel | tile, half, cream / surface | **Section hidden.** Subscribe uses `?sub_confirmation=1`. |
 | A cause I support | @yuva.social | cause, wide | Option C: "Young people, showing up for their city." set large, Follow button. |
-| Work | Work portfolio · Resume | tile, half | Resume is `/resume.pdf`. |
-| Work | What I build with | stack, wide | Unity, React, TypeScript, Node.js, Go, Swift. |
-| Work | On GitHub this year | graph, wide | Contribution grid in studio coral, built at build time. |
-| Work | psyMing · Say hello | tile, half | Say hello copies the email (no `mailto:` in Instagram's browser). |
+| Work | Work portfolio | tile, wide, cream | Full row, arrow button on the right. |
+| Work | Resume | tile, half | **Hidden.** `/resume.pdf`. |
+| Work | What I build with | stack, wide | **Hidden.** Unity, React, TypeScript, Node.js, Go, Swift. |
+| Work | On GitHub this year | graph, wide | **Hidden.** Contribution grid in studio coral, built at build time. |
+| Work | psyMing · Say hello | tile, half, one row under the portfolio | Say hello copies the email (no `mailto:` in Instagram's browser). |
 | Find me on | Instagram, X, LinkedIn, GitHub | socials | Real marks. |
 | footer | Pune, India · Updated <month> | | Month from build date. |
 
@@ -130,7 +132,8 @@ press `scale(.97)` 160 ms, hover lift 2 px only under `(hover:hover) and (pointe
 screenshot zoom 1.03 on hover, the video poster drifts once (no infinite loop). Reduced motion:
 opacity only.
 
-**Build-time data (daily scheduled build).** Add `schedule: cron('30 1 * * *')` to `deploy.yml`.
+**Build-time data (daily scheduled build).** Not needed at launch: the only cards that use it (latest
+video, GitHub graph) are hidden. Built with the page but switched off until one is shown. Then: add `schedule: cron('30 1 * * *')` to `deploy.yml`.
 At build:
 - Latest video: `https://www.youtube.com/feeds/videos.xml?channel_id=<id>` → title, link,
   thumbnail. Channel id resolved once and kept in data.
@@ -250,5 +253,4 @@ Each part is one PR to keep Vercel deploys down.
 
 ## Needed from the owner before launch
 
-- A photo (square, at least 288×288).
-- The pinned reel's URL.
+- The pinned reel's URL, when the Videos section is shown.
