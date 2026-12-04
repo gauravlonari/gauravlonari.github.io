@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaurav Lonari’s links</title>
+<meta name="description" content="Games from Hanging Key Studios, YouTube devlogs, the cause I support, my work and where to find me.">
+<meta property="og:title" content="Gaurav Lonari’s links">
+<meta property="og:description" content="Games, devlogs, causes, work and socials in one place.">
+<meta property="og:image" content="share.png">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · v2.0.0 · custom (by request: bento, studio palette) · genre playful · signature: the games section, real icons over their own gameplay */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, a links page argues little; it leads with the games instead of a list of platforms */
+:root{
+  --bg:#0d0c0a; --surface:#171511; --surface-2:#201d18; --line:#312c25;
+  --text:#f4efe4; --muted:#bdb5a6; --coral:#ff5c4d; --on-coral:#0d0c0a;
+  --cream:#f4efe4; --on-cream:#0d0c0a; --on-cream-muted:#5c554a;
+  --scrim-top:rgba(13,12,10,0); --scrim-bottom:rgba(13,12,10,.86);
+  --mask:#0d0c0a; --flag:#ffe66d; --on-flag:#0d0c0a;
+  --psy:#1d2740; --psy-text:#e6ebfa; --psy-muted:#a9b4d4;
+  --cause:#0f3b2e; --cause-text:#e9f5ee; --cause-muted:#a8cbb8; --cause-accent:#7ee2a8; --link:#ff5c4d; --on-media:#f4efe4; --on-media-ink:#0d0c0a; --social-bg:#f4efe4;
+  --g0:#201d18; --g1:#5a3d12; --g2:#a8452f; --g3:#ff5c4d;
+  --icon-invert:.95;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Bricolage Grotesque',system-ui,sans-serif;
+  --deva:'Noto Sans Devanagari','Bricolage Grotesque',sans-serif;
+  --r-lg:24px; --r-md:16px; --r-sm:12px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  color-scheme:dark;
+}
+/* light: follows the phone; the mock's toggle forces either */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f2ede3; --surface:#fbf8f2; --surface-2:#ebe4d6; --line:#ddd4c4;
+  --text:#15130f; --muted:#5f584c; --scrim-bottom:rgba(13,12,10,.82);
+  --g0:#e4dccd; --g1:#f3c9a2; --g2:#f08a63; --g3:#e8452f; --icon-invert:0; --link:#c2361f; --cream:#15130f; --on-cream:#f4efe4; --on-cream-muted:#bdb5a6; --social-bg:#fbf8f2;
+  color-scheme:light;
+}}
+:root[data-theme="light"]{
+  --bg:#f2ede3; --surface:#fbf8f2; --surface-2:#ebe4d6; --line:#ddd4c4;
+  --text:#15130f; --muted:#5f584c; --scrim-bottom:rgba(13,12,10,.82);
+  --g0:#e4dccd; --g1:#f3c9a2; --g2:#f08a63; --g3:#e8452f; --icon-invert:0; --link:#c2361f; --cream:#15130f; --on-cream:#f4efe4; --on-cream-muted:#bdb5a6; --social-bg:#fbf8f2;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.45 var(--body);-webkit-font-smoothing:antialiased;padding:24px 16px calc(48px + env(safe-area-inset-bottom));transition:background-color 200ms ease}
+html[lang="mr"] body{font-family:var(--deva)}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:3px;transition:none}
+.wrap{max-width:440px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word;min-width:0}
+html[lang="mr"] h1,html[lang="mr"] h2,html[lang="mr"] h3{font-family:var(--deva)}
+
+/* mock-only */
+.mockbar{max-width:440px;margin:0 auto 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.mockbar button{font:500 13px var(--body);color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 12px;cursor:pointer}
+body.hide-sugg .sugg{display:none}
+.tag{position:absolute;top:8px;right:8px;z-index:3;font:600 12px var(--body);background:var(--flag);color:var(--on-flag);border-radius:8px;padding:0 8px;line-height:20px}
+
+/* top row */
+.topbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px;background:var(--surface)}
+.lang button{font:500 14px var(--body);color:var(--muted);background:transparent;border:0;border-radius:99px;padding:4px 12px;cursor:pointer;transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out)}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.lang .mr{font-family:var(--deva)}
+
+/* my details */
+.me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:0 4px 8px}
+.ava{width:72px;height:72px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font:800 24px var(--display);color:var(--muted)}
+.me h1{font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.me p{color:var(--muted);margin-top:4px;font-size:15px}
+.me .now{grid-column:1/-1;font-size:15px;color:var(--text);position:relative}
+.me .now .tag{position:static;margin-left:8px;vertical-align:2px}
+
+.sec{font:600 15px var(--body);color:var(--muted);margin:32px 4px 12px}
+html[lang="mr"] .sec{font-family:var(--deva)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.t{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:136px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);transition:transform 160ms var(--ease-out)}
+.t:active{transform:scale(.97)}
+.w{grid-column:span 2}
+.t h2{font-weight:600;font-size:19px;line-height:1.15;letter-spacing:-.01em}
+.t p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35}
+.t .meta{font-size:13px;color:var(--muted)}
+.t .ico{width:28px;height:28px}
+.inv{filter:invert(var(--icon-invert))}
+.row{display:flex;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.btn{display:inline-block;font:600 14px var(--body);border-radius:99px;padding:8px 16px;white-space:nowrap}
+
+/* studio */
+.studio{padding:0;min-height:0;gap:0;background:var(--surface)}
+.studio .head{display:flex;gap:12px;align-items:center;padding:16px 16px 12px}
+.studio .head img{width:40px;height:40px;border-radius:var(--r-sm)}
+.studio .head h2{font-size:18px}
+.studio .head p{margin:0;font-size:13px}
+.studio .head .visit{margin-left:auto;font-size:14px;font-weight:600;color:var(--link)}
+.game{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 8px 8px;padding:12px;border-radius:var(--r-md);background:var(--surface-2);position:relative;overflow:hidden;transition:transform 160ms var(--ease-out)}
+.game:active{transform:scale(.97)}
+.game .icon{width:56px;height:56px;border-radius:var(--r-sm);position:relative;z-index:1}
+.game .txt{position:relative;z-index:1}
+.game b{font:600 17px var(--display);display:block}
+.game span{display:block;font-size:13px;line-height:1.3;color:var(--muted);margin-top:2px}
+.game .cta{position:relative;z-index:1;background:var(--coral);color:var(--on-coral)}
+.game .cta.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.game .bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:.28;-webkit-mask-image:linear-gradient(90deg,transparent 35%,var(--mask));mask-image:linear-gradient(90deg,transparent 35%,var(--mask));transition:transform 300ms var(--ease-out)}
+
+/* tester drive */
+.tester{background:var(--coral);color:var(--on-coral);border:0}
+.tester p,.tester .meta{color:var(--on-coral);opacity:.8}
+.tester .btn{background:var(--on-coral);color:var(--coral)}
+.tester .btn.next{opacity:.55}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+
+.play-dev .icons{display:flex;gap:8px}
+.play-dev .icons img,.play-dev .icons i{width:44px;height:44px;border-radius:var(--r-sm)}
+.play-dev .icons i{border:1px dashed var(--line)}
+
+/* youtube */
+.yt{min-height:216px;border:0;background:var(--surface-2);color:var(--on-media)}
+.yt video,.yt .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt .poster{animation:drift 9s var(--ease-in-out) 1 both}
+.yt:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--scrim-top) 35%,var(--scrim-bottom))}
+.yt>*:not(.poster):not(video){position:relative;z-index:2}
+.yt p{color:var(--on-media);opacity:.8}
+.yt .src{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.yt .src img{width:24px;height:auto}
+.yt .play{flex:none;width:48px;height:48px;border-radius:50%;background:var(--on-media);display:grid;place-items:center}
+@keyframes drift{from{transform:scale(1.12) translateX(-3%)}to{transform:scale(1.04) translateX(0)}}
+
+.cream{background:var(--cream);color:var(--on-cream);border:0}
+.cream p,.cream .meta{color:var(--on-cream-muted)}
+
+/* cause */
+.cause{background:var(--cause);color:var(--cause-text);border:0;min-height:220px}
+.cause p,.cause .meta{color:var(--cause-muted)}
+.cause .ring{width:56px;height:56px;border-radius:50%;padding:4px;background:var(--cause-accent)}
+.cause .ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--cause);border:2px solid var(--cause);font:800 15px var(--display);color:var(--cause-text)}
+.cause .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cause .photos i{aspect-ratio:1;border-radius:10px;border:1px dashed var(--cause-muted);opacity:.6}
+.cause .btn{background:var(--cause-text);color:var(--cause)}
+.cause .chip{align-self:flex-start;font-size:13px;font-weight:600;border:1px solid var(--cause-muted);border-radius:99px;padding:2px 12px}
+.cause .statement{font:800 30px/1.05 var(--display);letter-spacing:-.02em;color:var(--cause-text);margin:0}
+html[lang="mr"] .cause .statement{font-family:var(--deva)}
+
+/* work */
+.folio .mark{font:800 32px/1 var(--display);letter-spacing:-.03em}
+.stack{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.stack img{height:26px;width:auto}
+.graph{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px}
+.graph i{aspect-ratio:1;border-radius:2px;background:var(--g0)}
+.graph i.a{background:var(--g1)}.graph i.b{background:var(--g2)}.graph i.c{background:var(--g3)}
+
+.psy{background:var(--psy);color:var(--psy-text);border:0}
+.psy p{color:var(--psy-muted)}
+.psy svg{width:32px;height:32px}
+.mail{font:inherit;color:inherit;text-align:left;cursor:pointer}
+
+/* socials */
+.socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.s{aspect-ratio:1;border-radius:var(--r-md);display:grid;place-items:center;background:var(--social-bg);border:1px solid var(--line);transition:transform 160ms var(--ease-out)}
+.s:active{transform:scale(.95)}
+.s img{width:28px;height:28px}
+
+footer{margin:32px 4px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+
+@media (hover:hover) and (pointer:fine){
+  .t:hover,.s:hover{transform:translateY(-2px)}
+  .game:hover .bg{transform:scale(1.03)}
+}
+.in{animation:rise 360ms var(--ease-out) both;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .in{animation-name:fade}
+  .yt .poster{animation:none;transform:scale(1.04)}
+  .t,.s,.game,.game .bg,.lang button,body{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="mockbar">
+  <button type="button" id="sg">Hide my earlier suggestions</button>
+  <button type="button" id="th">Preview light mode</button>
+  <span>Yellow tag: earlier suggestion you haven’t decided on</span>
+</div>
+
+<main class="wrap">
+  <div class="topbar in" style="--i:0">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="mr" class="mr" aria-pressed="false">मराठी</button>
+    </div>
+  </div>
+
+  <section class="me in" style="--i:0">
+    <div class="ava" aria-hidden="true">GL</div><!-- slot: your photo, 144x144 -->
+    <div>
+      <h1 data-i18n="name">Gaurav Lonari</h1>
+      <p data-i18n="tagline">Engineer by day. I make games and videos.</p>
+    </div>
+    <p class="now sugg"><span data-i18n="now">Now building Gatebreak’s missions.</span><span class="tag">earlier idea</span></p>
+  </section>
+
+  <!-- ===== Games ===== -->
+  <h2 class="sec in" style="--i:1" data-i18n="s-games">Games</h2>
+  <div class="bento">
+    <article class="t w studio in" style="--i:1">
+      <a class="head" href="https://hangingkeystudios.vercel.app">
+        <img src="img/mark-tile.svg" alt="">
+        <div><h2>Hanging Key Studios</h2><p data-i18n="studio-sub">My indie game studio</p></div>
+        <span class="visit" data-i18n="visit">Visit</span>
+      </a>
+      <a class="game" href="https://hangingkeystudios.vercel.app/gatebreak">
+        <div class="bg" style="background-image:url(img/gatebreak-run.webp)"></div>
+        <img class="icon" src="img/gatebreak-icon.webp" alt="">
+        <div class="txt"><b>Gatebreak</b><span data-i18n="gb-sub">Space runner, beta on Android</span></div>
+        <span class="btn cta ghost" data-i18n="see">See it</span>
+      </a>
+      <a class="game" href="https://hangingkeystudios.vercel.app/kodebaaz">
+        <div class="bg" style="background-image:url(img/kodebaaz-match.png)"></div>
+        <img class="icon" src="img/kodebaaz-icon.png" alt="">
+        <div class="txt"><b lang="mr" style="font-family:var(--deva)">कोडेबाज</b><span data-i18n="kb-sub">Marathi crossword against the computer</span></div>
+        <span class="btn cta ghost" data-i18n="play">Play</span>
+      </a>
+    </article>
+
+    <!-- 1: tester drive -->
+    <div class="t w tester in" style="--i:2">
+      <div class="row between"><img class="ico" src="img/gatebreak-icon.webp" alt="" style="border-radius:8px"><span class="meta" data-i18n="two-steps">Two steps, one minute</span></div>
+      <div><h2 data-i18n="tester-h">Help Gatebreak reach the Play Store</h2><p data-i18n="tester-p">Join the tester group, then install the beta.</p></div>
+      <div class="steps">
+        <a class="btn" href="https://groups.google.com/g/gatebreak-testers" data-i18n="join">1. Join the group</a>
+        <a class="btn next" href="https://play.google.com/apps/testing/com.hangingkeystudios.gatebreak" data-i18n="install">2. Install the beta</a>
+      </div>
+    </div>
+
+    <!-- 8: developer page -->
+    <a class="t w play-dev in" href="#" style="--i:3;min-height:0">
+      <div class="row between">
+        <div class="row"><img class="ico" src="img/icons/google-play-icon.svg" alt=""><h2 style="font-size:17px" data-i18n="dev-h">All my games on Google Play</h2></div>
+      </div>
+      <div class="icons"><img src="img/gatebreak-icon.webp" alt="Gatebreak"><img src="img/kodebaaz-icon.png" alt="कोडेबाज"><i aria-hidden="true"></i></div>
+    </a>
+  </div>
+
+  <!-- ===== Videos ===== -->
+  <h2 class="sec in" style="--i:4" data-i18n="s-videos">Videos</h2>
+  <div class="bento">
+    <!-- 12: auto latest video -->
+    <a class="t w yt in" href="https://www.youtube.com/@psyming" style="--i:4">
+      <!-- filled at build time from the channel's RSS feed: title, thumbnail, link -->
+      <img class="poster" src="img/gatebreak-wave.webp" alt="">
+      <span class="src"><img src="img/icons/youtube.svg" alt="">YouTube</span>
+      <div class="row between" style="align-items:flex-end;gap:12px">
+        <div><h2>Building Gatebreak, devlog 4</h2><p data-i18n="latest">Latest video on @psyming</p></div>
+        <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="var(--on-media-ink)"/></svg></span>
+      </div>
+    </a>
+    <!-- 11 -->
+    <a class="t cream in" href="https://www.youtube.com/@psyming?sub_confirmation=1" style="--i:5">
+      <img class="ico" src="img/icons/youtube.svg" alt="">
+      <div><h2 data-i18n="sub-h">Subscribe</h2><p data-i18n="sub-p">Devlogs as the games grow</p></div>
+    </a>
+    <a class="t in" href="#" style="--i:5">
+      <img class="ico inv" src="img/icons/instagram.svg" alt="">
+      <div><h2 data-i18n="reel-h">Pinned reel</h2><p data-i18n="reel-p">The one I want everyone to see</p></div>
+    </a>
+  </div>
+
+  <!-- ===== Cause ===== -->
+  <h2 class="sec in" style="--i:6" data-i18n="s-cause">A cause I support</h2>
+  <div class="bento">
+    <a class="t w cause in" href="https://instagram.com/yuva.social" style="--i:6;justify-content:space-between">
+      <p class="statement" data-i18n="cause-p">Yuva’s mission, in their own words, set big.</p>
+      <div class="row between"><p style="margin:0" data-i18n="cause-sub">@yuva.social on Instagram</p><span class="btn" data-i18n="follow">Follow</span></div>
+    </a>
+  </div>
+
+  <!-- ===== Work ===== -->
+  <h2 class="sec in" style="--i:7" data-i18n="s-work">Work</h2>
+  <div class="bento">
+    <a class="t cream folio in" href="https://gauravlonari.github.io" style="--i:7">
+      <span class="mark" aria-hidden="true">GL</span>
+      <div><h2 data-i18n="folio-h">Work portfolio</h2><p data-i18n="folio-p">Product engineer at Loop Health</p></div>
+    </a>
+    <!-- 13 -->
+    <a class="t in" href="https://gauravlonari.github.io/resume.pdf" style="--i:7">
+      <img class="ico" src="img/icons/pdf.svg" alt="">
+      <div><h2 data-i18n="resume-h">Resume</h2><p data-i18n="resume-p">One-page PDF</p></div>
+    </a>
+    <!-- 14 -->
+    <div class="t w in" style="--i:8;min-height:0">
+      <span class="meta" data-i18n="stack">What I build with</span>
+      <div class="stack"><img class="inv" src="img/icons/unity.svg" alt="Unity"><img src="img/icons/react.svg" alt="React"><img src="img/icons/typescript.svg" alt="TypeScript"><img src="img/icons/nodejs.svg" alt="Node.js"><img src="img/icons/go.svg" alt="Go" style="height:15px"><img src="img/icons/swift.svg" alt="Swift"></div>
+    </div>
+    <!-- 16 -->
+    <a class="t w in" href="https://github.com/gauravlonari" style="--i:8;min-height:0">
+      <div class="row between"><div class="row"><img class="inv" src="img/icons/github.svg" alt="" style="width:22px"><h2 style="font-size:17px" data-i18n="gh-h">On GitHub this year</h2></div><span class="meta">@gauravlonari</span></div>
+      <div class="graph" id="graph" aria-hidden="true"></div>
+    </a>
+    <!-- earlier ideas -->
+    <a class="t psy sugg in" href="https://psyming.vercel.app" style="--i:9">
+      <span class="tag">earlier idea</span>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="var(--psy-text)" stroke-width="3" stroke-dasharray="56 76" stroke-linecap="round" transform="rotate(-90 16 16)"/></svg>
+      <div><h2>psyMing</h2><p data-i18n="psy-p">A habits app that works offline</p></div>
+    </a>
+    <button class="t mail sugg in" style="--i:9" type="button" data-email="gauravlonariofficial@gmail.com">
+      <span class="tag">earlier idea</span>
+      <span class="meta" aria-live="polite" data-i18n="copy">Tap to copy my email</span>
+      <div><h2 data-i18n="hello-h">Say hello</h2><p data-i18n="hello-p">Games, collabs or work</p></div>
+    </button>
+  </div>
+
+  <!-- ===== Socials ===== -->
+  <h2 class="sec in" style="--i:10" data-i18n="s-find">Find me on</h2>
+  <nav class="socials in" style="--i:10" aria-label="Social profiles">
+    <a class="s" href="https://instagram.com/lonari_gaurav_95"><img src="img/icons/instagram.svg" alt="Instagram"></a>
+    <a class="s" href="https://twitter.com/lonarigaurav"><img src="img/icons/x.svg" alt="X"></a>
+    <a class="s" href="https://linkedin.com/in/gauravlonari"><img src="img/icons/linkedin.svg" alt="LinkedIn"></a>
+    <a class="s" href="https://github.com/gauravlonari"><img src="img/icons/github.svg" alt="GitHub"></a>
+  </nav>
+
+  <footer class="in" style="--i:11"><span data-i18n="place">Pune, India</span><span data-i18n="updated">Updated December 2026</span></footer>
+</main>
+
+<script>
+  // stand-in contribution pattern (the real one is drawn at build time)
+  const g=document.getElementById('graph');
+  for(let i=0;i<26*7;i++){const v=Math.abs((Math.sin(i*12.9898)*43758.5453)%1);const c=document.createElement('i');if(v>.55)c.className=v>.85?'c':v>.7?'b':'a';g.appendChild(c)}
+
+  // Marathi strings (draft translations; to be checked by you)
+  const MR={
+    name:'गौरव लोणारी', tagline:'दिवसा इंजिनिअर. गेम्स आणि व्हिडिओ बनवतो.', now:'सध्या Gatebreak चे मिशन्स बनवतोय.',
+    's-games':'गेम्स', 'studio-sub':'माझा इंडी गेम स्टुडिओ', visit:'पहा', 'gb-sub':'स्पेस रनर, Android वर बीटा', see:'पहा',
+    'kb-sub':'संगणकाशी मराठी शब्दकोडं', play:'खेळा', 'two-steps':'दोन पायऱ्या, एक मिनिट',
+    'tester-h':'Gatebreak ला Play Store वर पोहोचवा', 'tester-p':'टेस्टर ग्रुप जॉइन करा, मग बीटा इन्स्टॉल करा.',
+    join:'१. ग्रुप जॉइन करा', install:'२. बीटा इन्स्टॉल करा', 'dev-h':'माझे सगळे गेम्स Google Play वर',
+    's-videos':'व्हिडिओ', latest:'@psyming वरचा नवा व्हिडिओ', 'sub-h':'सबस्क्राइब करा', 'sub-p':'गेम्स बनताना त्यांचे डेव्हलॉग्स',
+    'reel-h':'पिन केलेली रील', 'reel-p':'सगळ्यांनी पाहावी अशी एक',
+    's-cause':'मला महत्त्वाचं वाटणारं काम', 'cause-sub':'@yuva.social, Instagram वर', 'cause-chip':'मला महत्त्वाचं वाटणारं काम', follow:'फॉलो करा', 'cause-p':'युवाचं ध्येय, त्यांच्याच शब्दांत.',
+    's-work':'काम', 'folio-h':'कामाचा पोर्टफोलिओ', 'folio-p':'Loop Health मध्ये प्रॉडक्ट इंजिनिअर', 'resume-h':'रेझ्युमे', 'resume-p':'एका पानाची PDF',
+    stack:'मी यात बनवतो', 'gh-h':'या वर्षी GitHub वर', 'psy-p':'ऑफलाइन चालणारं सवयींचं ॲप', copy:'माझा ईमेल कॉपी करा',
+    'hello-h':'नमस्कार म्हणा', 'hello-p':'गेम्स, कोलॅब किंवा काम', 's-find':'मला इथे शोधा', place:'पुणे, भारत', updated:'डिसेंबर २०२६ ला अपडेट'
+  };
+  const EN={};document.querySelectorAll('[data-i18n]').forEach(el=>EN[el.dataset.i18n]=el.textContent);
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.textContent=(l==='mr'?MR:EN)[k]??EN[k]});
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    try{localStorage.setItem('lang',l)}catch{}
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  try{const l=localStorage.getItem('lang');if(l==='mr')setLang('mr')}catch{}
+
+  // mock-only toggles
+  const root=document.documentElement;
+  document.getElementById('th').addEventListener('click',e=>{const light=root.dataset.theme!=='light';root.dataset.theme=light?'light':'dark';e.target.textContent=light?'Preview dark mode':'Preview light mode'});
+  document.getElementById('sg').addEventListener('click',e=>{const h=document.body.classList.toggle('hide-sugg');e.target.textContent=h?'Show my earlier suggestions':'Hide my earlier suggestions'});
+
+  document.querySelectorAll('.mail').forEach(b=>b.addEventListener('click',async()=>{
+    const m=b.querySelector('.meta');const orig=m.textContent;
+    try{await navigator.clipboard.writeText(b.dataset.email);m.textContent=root.lang==='mr'?'कॉपी झाला':'Copied'}catch{m.textContent=b.dataset.email}
+    clearTimeout(b._t);b._t=setTimeout(()=>{m.textContent=orig},1600);
+  }));
+</script>
+</body>
+</html>
