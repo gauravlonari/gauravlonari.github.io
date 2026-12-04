@@ -18,7 +18,7 @@ export const log: Entry[] = [
     metric: [{ from: 'days', to: '< 60 s', label: 'commit to product link' }],
     caseStudy: 'preview-environments' },
   { date: 'Aug 2026', kind: 'reliability', title: 'Observability from zero',
-    metric: [{ from: '2 days', to: '< 1 hour', label: 'frontend MTTR' }, { from: '', to: '21', label: 'custom RUM vitals' }],
+    metric: [{ from: '2 days', to: '< 1 hour', label: 'time to recover, frontend' }, { from: '', to: '21', label: 'custom real-user vitals' }],
     caseStudy: 'observability' },
   { date: 'Aug 2026', kind: 'correctness', title: 'Checkout made replay-safe',
     note: 'A race between async benefit writes and confirmation could wipe a member’s benefits. Modelled as guarded state transitions; every step idempotent.',
