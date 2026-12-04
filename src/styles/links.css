@@ -60,6 +60,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word;m
 .studio .head img{width:40px;height:40px;border-radius:var(--r-sm)}
 .studio .head h2{font-size:18px}
 .studio .head p{margin:0;font-size:13px}
+.studio .head:focus-visible{outline-offset:-4px}
 .studio .head .visit{margin-left:auto;font-size:14px;font-weight:600;color:var(--link)}
 .game{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 8px 8px;padding:12px;border-radius:var(--r-md);background:var(--surface-2);position:relative;overflow:hidden;transition:transform 160ms var(--ease-out)}
 .game:active{transform:scale(.97)}
@@ -74,7 +75,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word;m
 /* tester drive */
 .tester{background:var(--coral);color:var(--on-coral);border:0}
 .tester p,.tester .meta{color:var(--on-coral);opacity:.8}
-.tester .btn{background:var(--on-coral);color:var(--coral)}
+.tester .btn{background:var(--on-coral);color:var(--coral);min-height:44px;display:inline-flex;align-items:center}
+.tester a:focus-visible{outline-color:var(--on-coral)}
 .tester .btn.next{opacity:.55}
 .steps{display:flex;gap:8px;flex-wrap:wrap}
 

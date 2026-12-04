@@ -47,3 +47,15 @@ describe('the built links page', () => {
     expect(readFileSync(join(root, 'public/sitemap.xml'), 'utf8')).not.toContain('/links');
   });
 });
+
+describe('the built page’s controls (review fixes)', () => {
+  it('shows a visible focus ring on the coral tester buttons and inside the studio card', () => {
+    const html = read('links/index.html');
+    expect(html).toMatch(/\.tester a:focus-visible\{outline-color:var\(--on-coral\)\}/);
+    expect(html).toMatch(/\.studio \.head:focus-visible\{outline-offset:-4px\}/);
+  });
+
+  it('gives the tester steps a 44px tap target', () => {
+    expect(read('links/index.html')).toMatch(/\.tester \.btn\{[^}]*min-height:44px/);
+  });
+});

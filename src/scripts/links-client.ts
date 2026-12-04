@@ -1,3 +1,4 @@
+import { copyText, execCopy } from '../lib/links/copy';
 import { beaconSender, createTracker } from '../lib/links/track';
 
 // Wires the tracker to the links page: which cards are on screen, taps,
@@ -77,14 +78,16 @@ const copyButtons = () => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     button.addEventListener('click', async () => {
       const text = button.dataset.copy ?? '';
-      try {
-        await navigator.clipboard.writeText(text);
-        if (meta) meta.textContent = 'Copied';
-      } catch {
-        if (meta) meta.textContent = text;
-      }
+      const result = await copyText(text, { clipboard: navigator.clipboard, execCopy });
       clearTimeout(timer);
-      timer = setTimeout(() => meta && (meta.textContent = label), 1600);
+      if (!meta) return;
+      if (result === 'copied') {
+        meta.textContent = 'Copied';
+        timer = setTimeout(() => (meta.textContent = label), 1600);
+      } else {
+        // nothing could copy: leave the address on the card to copy by hand
+        meta.textContent = text;
+      }
     });
   });
 };
