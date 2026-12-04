@@ -3,8 +3,8 @@
 Date: 2026-12-04 · Branch: `links-page` · Status: draft for the owner's approval
 Repos touched: `gauravlonari.github.io` (the page), `backend` (psyMing API: ingest + stats),
 `psyming` (the Links app and an MCP tool).
-Visual reference: `docs/superpowers/mocks/links/links-v4.html` (the agreed page) and
-`yuva-options.html` (option C chosen). Open them in a browser; they are mocks, not the build.
+Visual reference: `docs/superpowers/mocks/links/links-final.html` (the agreed page; `links-v4.html`
+is the earlier round) and `yuva-options.html` (option C chosen). Open them in a browser; they are mocks, not the build.
 
 ## Intent
 
@@ -25,7 +25,8 @@ with the portfolio, and the portfolio never links to it.
   card keeps its own designed look (no single fixed card template).
 - Games are one section. Cards, in order, as in the mock: details, Games, Videos, A cause I
   support, Work, Find me on, footer.
-- English and Marathi, switchable; light and dark, following the phone.
+- English only (the Marathi switch was dropped); game names in English. Light and dark, following
+  the phone.
 - Self-hosted analytics into the psyMing backend, readable in a psyMing "Links" app and through
   the psyMing MCP server.
 
@@ -84,7 +85,7 @@ below bounds it.
 - `src/data/links-page.ts`: all content. Shape:
 
   ```ts
-  type Text = { en: string; mr?: string };      // mr falls back to en
+  type Text = string;
   type Card = {
     id: string;              // stable, kebab-case; the analytics key
     type: 'studio' | 'tester' | 'play-dev' | 'video' | 'tile' | 'cause' | 'stack' | 'graph' | 'list';
@@ -107,26 +108,19 @@ below bounds it.
 
 | Section | Card | Type, size, look | Notes |
 |---|---|---|---|
-| top | Name, one line, photo | header | Photo slot until the owner sends one. EN/मराठी switch top right. |
-| Games | Hanging Key Studios, Gatebreak, कोडेबाज | studio, wide | Game rows over their own gameplay, faded. |
+| top | Name, one line, photo, "Now building…" line | header | Photo slot until the owner sends one. |
+| Games | Hanging Key Studios, Gatebreak, Kodebaaz | studio, wide | Game rows over their own gameplay, faded. Names in English. |
 | Games | Help Gatebreak reach the Play Store | tester, wide, coral | Two steps: Google Group, then the Play testing link. The only beta call to action on the page. |
 | Games | All my games on Google Play | play-dev, wide | Hidden until a developer-page URL is set in data. |
 | Videos | Latest video | video, wide, media | Filled at build time from the channel's RSS feed. |
 | Videos | Subscribe · Pinned reel | tile, half, cream / surface | Subscribe uses `?sub_confirmation=1`. Reel URL from data. |
-| A cause I support | @yuva.social | cause, wide | Option C: the mission set large, Follow button. |
+| A cause I support | @yuva.social | cause, wide | Option C: "Young people, showing up for their city." set large, Follow button. |
 | Work | Work portfolio · Resume | tile, half | Resume is `/resume.pdf`. |
 | Work | What I build with | stack, wide | Unity, React, TypeScript, Node.js, Go, Swift. |
 | Work | On GitHub this year | graph, wide | Contribution grid in studio coral, built at build time. |
+| Work | psyMing · Say hello | tile, half | Say hello copies the email (no `mailto:` in Instagram's browser). |
 | Find me on | Instagram, X, LinkedIn, GitHub | socials | Real marks. |
 | footer | Pune, India · Updated <month> | | Month from build date. |
-
-Earlier ideas the owner has not decided on (psyMing tile, Say hello, the "Now building" line) are
-left out of the build unless the owner adds them; their components are cheap to add later.
-
-**Language.** Every `Text` has `en` and optional `mr`. The switch sets `<html lang>` and swaps
-strings client-side; the choice is remembered in `localStorage` (wrapped in try/catch). Marathi
-uses Noto Sans Devanagari (self-hosted via `@fontsource`). The mock's Marathi strings are drafts
-the owner reviews before launch.
 
 **Theme.** Dark by default (studio palette), light via `prefers-color-scheme: light`. In light,
 cream tiles turn dark so they never blend with the page. No manual theme toggle.
@@ -158,7 +152,7 @@ portfolio's sitemap; the page is still indexable.
   `links.read`, listed in `SUPER_ADMIN_ONLY_SCOPES`.
 
 **What the page sends** (two beacons per visit, one record):
-- On load: `{ t: 'start', v: <random id for this page load>, lang, theme, ref: document.referrer }`.
+- On load: `{ t: 'start', v: <random id for this page load>, theme, ref: document.referrer }`.
 - On `visibilitychange` to hidden (and `pagehide`): `{ t: 'end', v, ms: visible time,
   scroll: max % reached, taps: [{ c: cardId, at: ms }], dwell: { cardId: ms visible ≥50% } }`.
   Dwell comes from an `IntersectionObserver` on each card. If the page becomes visible again and
@@ -185,17 +179,17 @@ portfolio's sitemap; the page is still indexable.
 **Collections**
 
 `linkvisits` (one per visit, ~0.5 KB):
-`{ visitId, day, startedAt, endedAt?, source, refHost?, device, lang, theme, visitorHash,
+`{ visitId, day, startedAt, endedAt?, source, refHost?, device, theme, visitorHash,
   durationMs?, maxScroll?, taps: [{ card, atMs }], dwell: { [card]: ms }, expiresAt }`
 - TTL index on `expiresAt` = `startedAt` + **60 days** (owner's choice).
 - Unique index on `visitId`.
 
 `linkdays` (one per day, ~2–3 KB, kept forever):
-`{ day, views, uniques, sources: {...}, devices: {...}, langs: {...}, taps: { [card]: n },
+`{ day, views, uniques, sources: {...}, devices: {...}, taps: { [card]: n },
   dwellMs: { [card]: ms }, durations: { lt5s, s5to15, s15to60, gt60 }, scroll: { p25, p50, p75, p100 },
   hours: [24] }`
 - `start` → upsert the day with `$inc` views (and uniques when no other visit today has that
-  `visitorHash`), sources, devices, langs, hour.
+  `visitorHash`), sources, devices, hour.
 - `end` → `$inc` taps, dwell, the duration and scroll buckets. A repeated `end` for the same
   visit adds only the difference from the stored visit, so totals are never double-counted.
 
@@ -258,5 +252,3 @@ Each part is one PR to keep Vercel deploys down.
 
 - A photo (square, at least 288×288).
 - The pinned reel's URL.
-- Yuva's mission line (see the open question in the hand-over message).
-- A review of the Marathi strings.

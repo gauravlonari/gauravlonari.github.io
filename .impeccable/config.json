@@ -7,7 +7,8 @@
         "rule": "low-contrast",
         "value": "*",
         "files": [
-          "docs/superpowers/mocks/links/links-v4.html"
+          "docs/superpowers/mocks/links/links-v4.html",
+          "docs/superpowers/mocks/links/links-final.html"
         ],
         "createdAt": "2026-12-04T06:53:54.628Z",
         "reason": "Claude triage: flagged text sits on a photo with a dark scrim; detector reads the light-mode fallback surface behind the image"
@@ -16,7 +17,8 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "docs/superpowers/mocks/links/links-v4.html"
+          "docs/superpowers/mocks/links/links-v4.html",
+          "docs/superpowers/mocks/links/links-final.html"
         ],
         "createdAt": "2026-12-04T06:53:54.664Z",
         "reason": "Claude triage: light mode was requested (catalogue pick 27); its ground derives from the studio's cream token #f4efe4, dark is the default"
