@@ -56,7 +56,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word;m
 
 /* my details */
 .me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:0 4px 8px}
-.ava{width:72px;height:72px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font:800 24px var(--display);color:var(--muted)}
+.ava{width:72px;height:72px;border-radius:20px;background:var(--coral);color:var(--on-coral);display:grid;place-items:center;font:800 28px/1 var(--display);letter-spacing:-.04em;transform:rotate(-4deg)}
 .me h1{font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em}
 .me p{color:var(--muted);margin-top:4px;font-size:15px}
 .me .now{grid-column:1/-1;font-size:15px;color:var(--text);position:relative}
@@ -131,7 +131,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word;m
 .cause .statement{font:800 30px/1.05 var(--display);letter-spacing:-.02em;color:var(--cause-text);margin:0}
 
 /* work */
-.folio .mark{font:800 32px/1 var(--display);letter-spacing:-.03em}
+.folio .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--on-cream);color:var(--cream);display:grid;place-items:center}
 .stack{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .stack img{height:26px;width:auto}
 .graph{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px}
@@ -171,12 +171,11 @@ footer{margin:32px 4px 0;font-size:13px;color:var(--muted);display:flex;justify-
 <main class="wrap">
 
   <section class="me in" style="--i:0">
-    <div class="ava" aria-hidden="true">GL</div><!-- slot: your photo, 144x144 -->
+    <div class="ava" aria-hidden="true">GL</div>
     <div>
       <h1>Gaurav Lonari</h1>
       <p>Engineer by day. I make games and videos.</p>
     </div>
-    <p class="now"><span>Now building Gatebreak’s missions.</span></p>
   </section>
 
   <!-- ===== Games ===== -->
@@ -194,11 +193,11 @@ footer{margin:32px 4px 0;font-size:13px;color:var(--muted);display:flex;justify-
         <div class="txt"><b>Gatebreak</b><span>Space runner, beta on Android</span></div>
         <span class="btn cta ghost">See it</span>
       </a>
-      <a class="game" href="https://hangingkeystudios.vercel.app/kodebaaz">
+      <a class="game" href="https://hangingkeystudios.vercel.app/kodebaaz/en">
         <div class="bg" style="background-image:url(img/kodebaaz-match.png)"></div>
         <img class="icon" src="img/kodebaaz-icon.png" alt="">
         <div class="txt"><b>Kodebaaz</b><span>Marathi crossword against the computer</span></div>
-        <span class="btn cta ghost">Play</span>
+        <span class="btn cta ghost">See it</span>
       </a>
     </article>
 
@@ -212,77 +211,33 @@ footer{margin:32px 4px 0;font-size:13px;color:var(--muted);display:flex;justify-
       </div>
     </div>
 
-    <!-- 8: developer page -->
-    <a class="t w play-dev in" href="#" style="--i:3;min-height:0">
-      <div class="row between">
-        <div class="row"><img class="ico" src="img/icons/google-play-icon.svg" alt=""><h2 style="font-size:17px">All my games on Google Play</h2></div>
-      </div>
-      <div class="icons"><img src="img/gatebreak-icon.webp" alt="Gatebreak"><img src="img/kodebaaz-icon.png" alt="Kodebaaz"><i aria-hidden="true"></i></div>
-    </a>
   </div>
 
-  <!-- ===== Videos ===== -->
-  <h2 class="sec in" style="--i:4">Videos</h2>
-  <div class="bento">
-    <!-- 12: auto latest video -->
-    <a class="t w yt in" href="https://www.youtube.com/@psyming" style="--i:4">
-      <!-- filled at build time from the channel's RSS feed: title, thumbnail, link -->
-      <img class="poster" src="img/gatebreak-wave.webp" alt="">
-      <span class="src"><img src="img/icons/youtube.svg" alt="">YouTube</span>
-      <div class="row between" style="align-items:flex-end;gap:12px">
-        <div><h2>Building Gatebreak, devlog 4</h2><p>Latest video on @psyming</p></div>
-        <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="var(--on-media-ink)"/></svg></span>
-      </div>
-    </a>
-    <!-- 11 -->
-    <a class="t cream in" href="https://www.youtube.com/@psyming?sub_confirmation=1" style="--i:5">
-      <img class="ico" src="img/icons/youtube.svg" alt="">
-      <div><h2>Subscribe</h2><p>Devlogs as the games grow</p></div>
-    </a>
-    <a class="t in" href="#" style="--i:5">
-      <img class="ico inv" src="img/icons/instagram.svg" alt="">
-      <div><h2>Pinned reel</h2><p>The one I want everyone to see</p></div>
-    </a>
-  </div>
 
   <!-- ===== Cause ===== -->
-  <h2 class="sec in" style="--i:6">A cause I support</h2>
+  <h2 class="sec in" style="--i:3">A cause I support</h2>
   <div class="bento">
-    <a class="t w cause in" href="https://instagram.com/yuva.social" style="--i:6;justify-content:space-between">
+    <a class="t w cause in" href="https://instagram.com/yuva.social" style="--i:3;justify-content:space-between">
       <p class="statement">Young people, showing up for their city.</p>
       <div class="row between"><p style="margin:0">@yuva.social on Instagram</p><span class="btn">Follow</span></div>
     </a>
   </div>
 
   <!-- ===== Work ===== -->
-  <h2 class="sec in" style="--i:7">Work</h2>
+  <h2 class="sec in" style="--i:4">Work</h2>
   <div class="bento">
-    <a class="t cream folio in" href="https://gauravlonari.github.io" style="--i:7">
-      <span class="mark" aria-hidden="true">GL</span>
-      <div><h2>Work portfolio</h2><p>Product engineer at Loop Health</p></div>
+    <a class="t w cream folio in" href="https://gauravlonari.github.io" style="--i:4;min-height:0">
+      <div class="row between" style="align-items:flex-end;gap:16px">
+        <div><h2>Work portfolio</h2><p>Product engineer at Loop Health</p></div>
+        <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
     </a>
-    <!-- 13 -->
-    <a class="t in" href="https://gauravlonari.github.io/resume.pdf" style="--i:7">
-      <img class="ico" src="img/icons/pdf.svg" alt="">
-      <div><h2>Resume</h2><p>One-page PDF</p></div>
-    </a>
-    <!-- 14 -->
-    <div class="t w in" style="--i:8;min-height:0">
-      <span class="meta">What I build with</span>
-      <div class="stack"><img class="inv" src="img/icons/unity.svg" alt="Unity"><img src="img/icons/react.svg" alt="React"><img src="img/icons/typescript.svg" alt="TypeScript"><img src="img/icons/nodejs.svg" alt="Node.js"><img src="img/icons/go.svg" alt="Go" style="height:15px"><img src="img/icons/swift.svg" alt="Swift"></div>
-    </div>
-    <!-- 16 -->
-    <a class="t w in" href="https://github.com/gauravlonari" style="--i:8;min-height:0">
-      <div class="row between"><div class="row"><img class="inv" src="img/icons/github.svg" alt="" style="width:22px"><h2 style="font-size:17px">On GitHub this year</h2></div><span class="meta">@gauravlonari</span></div>
-      <div class="graph" id="graph" aria-hidden="true"></div>
-    </a>
-    <!-- earlier ideas -->
-    <a class="t psy in" href="https://psyming.vercel.app" style="--i:9">
+    <a class="t psy in" href="https://psyming.vercel.app" style="--i:4">
       
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="var(--psy-text)" stroke-width="3" stroke-dasharray="56 76" stroke-linecap="round" transform="rotate(-90 16 16)"/></svg>
       <div><h2>psyMing</h2><p>A habits app that works offline</p></div>
     </a>
-    <button class="t mail in" style="--i:9" type="button" data-email="gauravlonariofficial@gmail.com">
+    <button class="t mail in" style="--i:4" type="button" data-email="gauravlonariofficial@gmail.com">
       
       <span class="meta" aria-live="polite">Tap to copy my email</span>
       <div><h2>Say hello</h2><p>Games, collabs or work</p></div>
@@ -290,15 +245,15 @@ footer{margin:32px 4px 0;font-size:13px;color:var(--muted);display:flex;justify-
   </div>
 
   <!-- ===== Socials ===== -->
-  <h2 class="sec in" style="--i:10">Find me on</h2>
-  <nav class="socials in" style="--i:10" aria-label="Social profiles">
+  <h2 class="sec in" style="--i:5">Find me on</h2>
+  <nav class="socials in" style="--i:5" aria-label="Social profiles">
     <a class="s" href="https://instagram.com/lonari_gaurav_95"><img src="img/icons/instagram.svg" alt="Instagram"></a>
     <a class="s" href="https://twitter.com/lonarigaurav"><img src="img/icons/x.svg" alt="X"></a>
     <a class="s" href="https://linkedin.com/in/gauravlonari"><img src="img/icons/linkedin.svg" alt="LinkedIn"></a>
     <a class="s" href="https://github.com/gauravlonari"><img src="img/icons/github.svg" alt="GitHub"></a>
   </nav>
 
-  <footer class="in" style="--i:11"><span>Pune, India</span><span>Updated December 2026</span></footer>
+  <footer class="in" style="--i:6"><span>Pune, India</span><span>Updated December 2026</span></footer>
 </main>
 
 <script>
