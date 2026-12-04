@@ -6,7 +6,7 @@ const { card, index } = Astro.props;
 const Tag = card.copy ? 'button' : 'a';
 const attrs = card.copy ? { type: 'button' as const, 'data-copy': card.copy } : { href: card.href };
 ---
-<Tag class={tileClass(card, card.copy ? 'copy' : '')} style={`--i:${index}`} data-card={card.id} {...attrs}>
+<Tag class={tileClass(card, card.copy ? 'copy' : '', card.arrow ? 'short' : '')} style={`--i:${index}`} data-card={card.id} {...attrs}>
   {card.arrow ? (
     <div class="row between end">
       <div><h2>{card.title}</h2><p>{card.sub}</p></div>
