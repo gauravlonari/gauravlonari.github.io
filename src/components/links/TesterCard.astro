@@ -1,0 +1,16 @@
+---
+import type { TesterCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: TesterCard; index: number }
+const { card, index } = Astro.props;
+---
+<div class={tileClass(card, 'tester')} style={`--i:${index}`} data-card={card.id}>
+  <div class="row between">
+    <img class="ico" src={card.icon.src} width="28" height="28" alt="" />
+    <span class="meta">{card.meta}</span>
+  </div>
+  <div><h2>{card.title}</h2><p>{card.sub}</p></div>
+  <div class="steps">
+    {card.steps.map((step, i) => <a class={i === 0 ? 'btn' : 'btn next'} href={step.href}>{step.label}</a>)}
+  </div>
+</div>

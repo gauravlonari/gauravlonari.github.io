@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild for the links page's feeds (latest video, GitHub graph).
+  # They are off until LINKS_FETCH below is '1' and their cards are shown.
+  schedule:
+    - cron: '30 1 * * *'
 permissions:
   contents: read
   pages: write
@@ -18,6 +22,9 @@ jobs:
       - uses: withastro/action@v3
         with:
           node-version: 24
+        env:
+          LINKS_FETCH: '0'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   deploy:
     needs: build
     runs-on: ubuntu-latest

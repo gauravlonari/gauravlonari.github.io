@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>psyming</title>
+ <entry>
+  <id>yt:video:NEWEST1234a</id>
+  <yt:videoId>NEWEST1234a</yt:videoId>
+  <title>Building a space runner &amp; its gates</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=NEWEST1234a"/>
+  <published>2026-12-01T10:00:00+00:00</published>
+  <media:group>
+   <media:title>Building a space runner &amp; its gates</media:title>
+   <media:thumbnail url="https://i2.ytimg.com/vi/NEWEST1234a/hqdefault.jpg" width="480" height="360"/>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:OLDER56789b</id>
+  <yt:videoId>OLDER56789b</yt:videoId>
+  <title>An older one</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=OLDER56789b"/>
+  <published>2026-11-01T10:00:00+00:00</published>
+  <media:group>
+   <media:thumbnail url="https://i2.ytimg.com/vi/OLDER56789b/hqdefault.jpg" width="480" height="360"/>
+  </media:group>
+ </entry>
+</feed>

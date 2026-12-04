@@ -1,0 +1,21 @@
+---
+import type { StudioCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: StudioCard; index: number }
+const { card, index } = Astro.props;
+---
+<article class={tileClass(card, 'studio')} style={`--i:${index}`} data-card={card.id}>
+  <a class="head" href={card.href}>
+    <img src={card.mark.src} width="40" height="40" alt="" />
+    <div><h2>{card.title}</h2><p>{card.sub}</p></div>
+    <span class="visit">{card.visit}</span>
+  </a>
+  {card.games.map((game) => (
+    <a class="game" href={game.href} data-card={`${card.id}-${game.id}`}>
+      <div class="bg" style={`background-image:url(${game.shot.src})`}></div>
+      <img class="icon" src={game.icon.src} width="56" height="56" alt="" />
+      <div class="txt"><b>{game.name}</b><span>{game.sub}</span></div>
+      <span class="btn cta ghost">{game.cta}</span>
+    </a>
+  ))}
+</article>

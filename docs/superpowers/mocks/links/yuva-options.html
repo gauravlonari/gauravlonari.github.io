@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuva card: five options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#1b1915; --bg:#0d0c0a; --surface:#171511; --line:#312c25; --text:#f4efe4; --muted:#bdb5a6;
+  --cause:#0f3b2e; --cause-text:#e9f5ee; --cause-muted:#a8cbb8; --cause-accent:#7ee2a8;
+  --cream:#f4efe4; --on-cream:#0d0c0a; --on-cream-muted:#5c554a;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --r-lg:24px; --r-sm:12px; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--page);color:var(--text);font:16px/1.45 var(--display);padding:40px 16px 80px}
+h1,h2,h3{text-wrap:balance}
+.top{max-width:1240px;margin:0 auto 28px}
+.top h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.top p{color:var(--muted);max-width:720px;margin-top:8px}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.demo{background:var(--bg);padding:20px}
+.info{padding:16px}
+.info h2{font-size:17px;font-weight:600}
+.info p{font-size:14px;color:var(--muted);margin-top:4px}
+.info .n{color:var(--muted);margin-right:8px}
+
+.t{position:relative;border-radius:var(--r-lg);overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--cause);color:var(--cause-text)}
+.t p{color:var(--cause-muted);font-size:14px;line-height:1.35}
+.t .h{font:600 19px/1.15 var(--display)}
+.row{display:flex;gap:12px;align-items:center}
+.between{justify-content:space-between}
+.btn{font:600 14px var(--display);border-radius:99px;padding:8px 16px;background:var(--cause-text);color:var(--cause);white-space:nowrap}
+.slot{border:1px dashed var(--cause-muted);border-radius:var(--r-sm);display:grid;place-items:center;color:var(--cause-muted);font-size:12px;text-align:center;padding:8px}
+.ring{width:56px;height:56px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--cause);border:2px solid var(--cause);font:800 16px var(--display)}
+.big{font:800 34px/1 var(--display);letter-spacing:-.02em}
+.big em{font-style:normal;color:var(--cause-accent)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.posts .slot{aspect-ratio:4/5;border-radius:6px}
+.stories{display:flex;gap:12px}
+.stories div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--cause-muted)}
+.stories .ring{width:52px;height:52px}
+.chip{font-size:12px;font-weight:600;border:1px solid var(--cause-muted);border-radius:99px;padding:2px 10px;color:var(--cause-text)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Five ways to build the @yuva.social card</h1>
+  <p>Each is a wide card in the "A cause I support" section of the links page. Dashed boxes are where Yuva's own photos or posts go. I don't know yet what Yuva does, so the words are placeholders for that.</p>
+</header>
+<div class="grid">
+
+  <article class="opt">
+    <div class="demo"><div class="t" style="min-height:240px;padding:0">
+      <div class="slot" style="height:150px;border-radius:0;border:0;border-bottom:1px dashed var(--cause-muted)">a photo from Yuva’s last drive</div>
+      <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px">
+        <div><p class="h">@yuva.social</p><p>One line on what Yuva does, in its own words.</p></div>
+        <div class="row"><span class="btn">Follow on Instagram</span></div>
+      </div>
+    </div></div>
+    <div class="info"><h2><span class="n">A</span>Photo-led</h2><p>One strong photo of the work itself, then the handle and a follow button. Best if Yuva has good on-ground photos.</p></div>
+  </article>
+
+  <article class="opt">
+    <div class="demo"><div class="t">
+      <div class="row between"><div class="row"><div class="ring"><span>Y</span></div><div><p class="h" style="font-size:17px">@yuva.social</p><p>A cause I support</p></div></div><span class="btn">Follow</span></div>
+      <div class="posts"><div class="slot">post</div><div class="slot">post</div><div class="slot">post</div></div>
+    </div></div>
+    <div class="info"><h2><span class="n">B</span>Mini Instagram profile</h2><p>Story-ring avatar, handle and their three latest posts. Instantly familiar to someone who just came from Instagram. The posts are picked by you, since Instagram blocks pulling them automatically.</p></div>
+  </article>
+
+  <article class="opt">
+    <div class="demo"><div class="t" style="min-height:220px;justify-content:space-between">
+      <span class="chip" style="align-self:flex-start">A cause I support</span>
+      <div class="big">Young people, <em>showing up</em> for their city.</div>
+      <div class="row between"><p style="margin:0">@yuva.social on Instagram</p><span class="btn">Follow</span></div>
+    </div></div>
+    <div class="info"><h2><span class="n">C</span>Statement</h2><p>Yuva’s mission set big in type, no photos needed. The headline here is a placeholder; it would be their own line.</p></div>
+  </article>
+
+  <article class="opt">
+    <div class="demo"><div class="t">
+      <div><p class="h">Volunteer with Yuva</p><p>Next drive: date and place go here.</p></div>
+      <div class="row"><span class="btn">Sign up</span><span class="btn" style="background:transparent;color:var(--cause-text);border:1px solid var(--cause-muted)">See @yuva.social</span></div>
+    </div></div>
+    <div class="info"><h2><span class="n">D</span>Call to action</h2><p>Asks people to do something (volunteer, donate, attend), with Instagram as the second option. Only if Yuva has a sign-up or donation link.</p></div>
+  </article>
+
+  <article class="opt">
+    <div class="demo"><div class="t">
+      <div class="row between"><p class="h" style="font-size:17px">@yuva.social</p><span class="btn">Follow</span></div>
+      <div class="stories"><div><div class="ring"><span>🌱</span></div>Drives</div><div><div class="ring"><span>📚</span></div>Teaching</div><div><div class="ring"><span>🤝</span></div>Join us</div></div>
+    </div></div>
+    <div class="info"><h2><span class="n">E</span>Highlights row</h2><p>Mirrors their Instagram story highlights, each opening that highlight. Icons here stand in for their real highlight covers.</p></div>
+  </article>
+</div>
+</body>
+</html>

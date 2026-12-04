@@ -1,0 +1,10 @@
+---
+import type { CauseCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: CauseCard; index: number }
+const { card, index } = Astro.props;
+---
+<a class={tileClass(card)} href={card.href} style={`--i:${index}`} data-card={card.id}>
+  <p class="statement">{card.statement}</p>
+  <div class="row between"><p class="handle">{card.handle}</p><span class="btn">{card.cta}</span></div>
+</a>

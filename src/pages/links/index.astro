@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '../../styles/links.css';
+import Card from '../../components/links/Card.astro';
+import cache from '../../data/links-cache.json';
+import { profile, sections, share, socials, youtubeChannelId } from '../../data/links-page';
+import { loadFeeds } from '../../lib/links/load-feeds';
+import { visibleSections } from '../../lib/links/visible';
+
+// gauravlonari.github.io/links: the Instagram bio page. Its own look; it
+// shares nothing with the portfolio, and the portfolio never links here.
+const site = 'https://gauravlonari.github.io';
+const url = `${site}/links/`;
+const feeds = await loadFeeds({ env: process.env, fetchFn: fetch, cache, channelId: youtubeChannelId });
+const shown = visibleSections(sections).map((section) => ({
+  ...section,
+  cards: section.cards.map((card) =>
+    card.type === 'video' && feeds.video ? { ...card, title: feeds.video.title, href: feeds.video.url } : card
+  ),
+}));
+const updated = new Date().toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+let i = 0;
+const next = () => ++i;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{share.title}</title>
+    <meta name="description" content={share.description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/links/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0d0c0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={share.title} />
+    <meta property="og:description" content={share.description} />
+    <meta property="og:image" content={`${site}/links/share.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="me in" style="--i:0">
+        <div class="ava" aria-hidden="true">{profile.initials}</div>
+        <div>
+          <h1>{profile.name}</h1>
+          <p>{profile.tagline}</p>
+        </div>
+      </section>
+
+      {shown.map((section) => (
+        <>
+          <h2 class="sec in" style={`--i:${i}`}>{section.title}</h2>
+          <div class="bento">
+            {section.cards.map((card) => <Card card={card} index={next()} levels={feeds.contributions} />)}
+          </div>
+        </>
+      ))}
+
+      <h2 class="sec in" style={`--i:${next()}`}>Find me on</h2>
+      <nav class="socials in" style={`--i:${i}`} aria-label="Social profiles">
+        {socials.map((social) => (
+          <a class="s" href={social.href} data-card={`social-${social.id}`}>
+            <img src={social.icon} width="28" height="28" alt={social.label} />
+          </a>
+        ))}
+      </nav>
+
+      <footer class="in" style={`--i:${next()}`}>
+        <span>{profile.place}</span>
+        <span>Updated {updated}</span>
+      </footer>
+    </main>
+    <script>
+      import '../../scripts/links-client.ts';
+    </script>
+  </body>
+</html>

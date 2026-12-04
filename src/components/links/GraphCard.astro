@@ -1,0 +1,17 @@
+---
+import type { GraphCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: GraphCard; index: number; levels?: number[][] | null }
+const { card, index, levels } = Astro.props;
+---
+<a class={tileClass(card, 'short')} href={card.href} style={`--i:${index}`} data-card={card.id}>
+  <div class="row between">
+    <div class="row"><img class="inv" src="/links/icons/github.svg" width="22" height="22" alt="" /><h2>{card.title}</h2></div>
+    <span class="meta">{card.handle}</span>
+  </div>
+  {levels && (
+    <div class="graph" aria-hidden="true">
+      {levels.flatMap((week) => week).map((level) => <i class={level ? `l${level}` : undefined}></i>)}
+    </div>
+  )}
+</a>

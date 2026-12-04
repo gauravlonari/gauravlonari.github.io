@@ -1,0 +1,10 @@
+---
+import type { StackCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: StackCard; index: number }
+const { card, index } = Astro.props;
+---
+<div class={tileClass(card, 'short')} style={`--i:${index}`} data-card={card.id}>
+  <span class="meta">{card.label}</span>
+  <div class="stack">{card.icons.map((icon) => <img class={icon.invert ? 'inv' : undefined} src={icon.src} height="26" alt={icon.alt || 'logo'} />)}</div>
+</div>

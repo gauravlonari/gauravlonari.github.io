@@ -1,0 +1,13 @@
+---
+import type { PlayDevCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: PlayDevCard; index: number }
+const { card, index } = Astro.props;
+---
+<a class={tileClass(card, 'play-dev')} href={card.href} style={`--i:${index}`} data-card={card.id}>
+  <div class="row"><img class="ico" src="/links/icons/google-play-icon.svg" width="28" height="28" alt="" /><h2>{card.title}</h2></div>
+  <div class="icons">
+    {card.icons.map((icon) => <img src={icon.image.src} width="44" height="44" alt={icon.alt} />)}
+    <i aria-hidden="true"></i>
+  </div>
+</a>
