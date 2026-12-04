@@ -208,7 +208,7 @@ export const sections: Section[] = [
 
 export const socials: Social[] = [
   { id: 'instagram', label: 'Instagram', href: 'https://instagram.com/lonari_gaurav_95', icon: '/links/icons/instagram.svg' },
-  { id: 'x', label: 'X', href: 'https://twitter.com/lonarigaurav', icon: '/links/icons/x.svg' },
+  { id: 'x', label: 'X', href: 'https://twitter.com/@RemoteIsTheWay', icon: '/links/icons/x.svg' },
   { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/gauravlonari', icon: '/links/icons/linkedin.svg' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/gauravlonari', icon: '/links/icons/github.svg' },
 ];
@@ -220,5 +220,5 @@ export const youtubeChannelId = '';
 export const share = {
   image: gatebreakFeature,
   title: 'Gaurav Lonari’s links',
-  description: 'Games from Hanging Key Studios, the cause I support, my work and where to find me.',
+  description: 'A lot of stuff to dive into..',
 };
