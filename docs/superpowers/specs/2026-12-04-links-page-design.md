@@ -1,6 +1,6 @@
 # Links page (/links) with its own analytics: design
 
-Date: 2026-12-04 · Branch: `links-page` · Status: draft for the owner's approval
+Date: 2026-12-04 · Branch: `links-page` · Status: approved by the owner, 2026-12-04
 Repos touched: `gauravlonari.github.io` (the page), `backend` (psyMing API: ingest + stats),
 `psyming` (the Links app and an MCP tool).
 Visual reference: `docs/superpowers/mocks/links/links-final.html` (the agreed page; `links-v4.html`
@@ -109,7 +109,7 @@ below bounds it.
 
 | Section | Card | Type, size, look | Notes |
 |---|---|---|---|
-| top | Name, one line, initials badge | header | No photo, by the owner's choice: a coral rounded-square "GL" badge, tilted -4°, in the language of the game icons. |
+| top | Name, "Engineer by day. Creator by Night." (owner's wording, verbatim), initials badge | header | No photo, by the owner's choice: a coral rounded-square "GL" badge, tilted -4°, in the language of the game icons. |
 | Games | Hanging Key Studios, Gatebreak, Kodebaaz | studio, wide | Game rows over their own gameplay, faded. Names in English. Both rows open the studio's English game pages (`/gatebreak`, `/kodebaaz/en`), each with "See it". |
 | Games | Help Kodebaaz reach the Play Store | tester, wide, coral | Two steps: join the tester Google Group, then Kodebaaz's Play testing opt-in (`play.google.com/apps/testing/com.hangingkeystudios.kodebaaz`). The group is the shared `gatebreak-testers` group until Kodebaaz has its own (its Play Console guide says to reuse it). The only beta call to action on the page. |
 | Games | All my games on Google Play | play-dev, wide | **Hidden.** |
