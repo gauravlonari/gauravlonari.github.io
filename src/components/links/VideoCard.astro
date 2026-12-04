@@ -1,0 +1,14 @@
+---
+import type { VideoCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: VideoCard; index: number }
+const { card, index } = Astro.props;
+---
+<a class={tileClass(card, 'yt')} href={card.href} style={`--i:${index}`} data-card={card.id}>
+  <img class="poster" src={card.poster.src} alt="" loading="lazy" decoding="async" />
+  <span class="src"><img src="/links/icons/youtube.svg" width="24" height="17" alt="" />YouTube</span>
+  <div class="row between">
+    <div><h2>{card.title}</h2><p>{card.sub}</p></div>
+    <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"></path></svg></span>
+  </div>
+</a>

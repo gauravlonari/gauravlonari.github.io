@@ -1,0 +1,21 @@
+---
+import type { Card } from '../../lib/links/types';
+import CauseCard from './CauseCard.astro';
+import GraphCard from './GraphCard.astro';
+import PlayDevCard from './PlayDevCard.astro';
+import StackCard from './StackCard.astro';
+import StudioCard from './StudioCard.astro';
+import TesterCard from './TesterCard.astro';
+import Tile from './Tile.astro';
+import VideoCard from './VideoCard.astro';
+interface Props { card: Card; index: number; levels?: number[][] | null }
+const { card, index, levels } = Astro.props;
+---
+{card.type === 'studio' && <StudioCard card={card} index={index} />}
+{card.type === 'tester' && <TesterCard card={card} index={index} />}
+{card.type === 'play-dev' && <PlayDevCard card={card} index={index} />}
+{card.type === 'video' && <VideoCard card={card} index={index} />}
+{card.type === 'tile' && <Tile card={card} index={index} />}
+{card.type === 'cause' && <CauseCard card={card} index={index} />}
+{card.type === 'stack' && <StackCard card={card} index={index} />}
+{card.type === 'graph' && <GraphCard card={card} index={index} levels={levels} />}

@@ -1,0 +1,25 @@
+---
+import type { TileCard } from '../../lib/links/types';
+import { tileClass } from './classes';
+interface Props { card: TileCard; index: number }
+const { card, index } = Astro.props;
+const Tag = card.copy ? 'button' : 'a';
+const attrs = card.copy ? { type: 'button' as const, 'data-copy': card.copy } : { href: card.href };
+---
+<Tag class={tileClass(card, card.copy ? 'copy' : '')} style={`--i:${index}`} data-card={card.id} {...attrs}>
+  {card.arrow ? (
+    <div class="row between end">
+      <div><h2>{card.title}</h2><p>{card.sub}</p></div>
+      <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"></path></svg></span>
+    </div>
+  ) : (
+    <>
+      {card.icon && (card.icon.alt
+        ? <img class={card.icon.invert ? 'ico inv' : 'ico'} src={card.icon.src} width="28" height="28" alt={card.icon.alt} />
+        : <img class={card.icon.invert ? 'ico inv' : 'ico'} src={card.icon.src} width="28" height="28" alt="" />)}
+      {card.ring && <svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"></circle></svg>}
+      {card.meta && <span class="meta" aria-live="polite">{card.meta}</span>}
+      <div><h2>{card.title}</h2><p>{card.sub}</p></div>
+    </>
+  )}
+</Tag>
