@@ -15,6 +15,31 @@ const setup = () => {
 };
 
 describe('createTracker', () => {
+  it('sends where on the card each tap landed, and taps on no card', () => {
+    const { tracker, sent } = setup();
+    tracker.start();
+    tracker.tap('tester', { x: 40, y: 60 });
+    tracker.tap('hello');
+    tracker.miss({ x: 10, y: 3 });
+    tracker.miss(null);
+    tracker.hide();
+    expect(sent[1]).toMatchObject({
+      taps: [{ c: 'tester', at: 0, x: 40, y: 60 }, { c: 'hello', at: 0 }],
+      misses: [{ x: 10, y: 3 }],
+    });
+  });
+
+  it('sends no misses field when nothing was missed, and keeps at most 20', () => {
+    const { tracker, sent } = setup();
+    tracker.start();
+    tracker.hide();
+    expect(sent[1]).not.toHaveProperty('misses');
+    tracker.show();
+    for (let n = 0; n < 25; n++) tracker.miss({ x: n, y: n });
+    tracker.hide();
+    expect((sent[2] as { misses: unknown[] }).misses).toHaveLength(20);
+  });
+
   it('sends the start once, even when asked twice', () => {
     const { tracker, sent } = setup();
     tracker.start();

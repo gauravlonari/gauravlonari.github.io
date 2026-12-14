@@ -1,9 +1,12 @@
 import { copyText, execCopy } from '../lib/links/copy';
+import { pointIn } from '../lib/links/heatmap';
 import { beaconSender, createTracker } from '../lib/links/track';
 
-// Wires the tracker to the links page: which cards are on screen, taps,
-// scroll depth, and the page being hidden or shown. Everything is wrapped so
-// tracking can never break a link. Also the "Say hello" copy button.
+// Wires the tracker to the links page: which cards are on screen, taps (and
+// where on the card), taps on no card, scroll depth, and the page being
+// hidden or shown. Everything is wrapped so tracking can never break a link.
+// Also the "Say hello" copy button. With ?heatmap the page is psyMing's
+// heatmap instead: nothing here runs, so it records no visit.
 
 const BEACON_URL: string =
   import.meta.env.PUBLIC_LINKS_BEACON_URL ?? 'https://psymingbackend.vercel.app/api/links/visit';
@@ -40,13 +43,29 @@ const track = () => {
     cards.forEach((card) => observer.observe(card));
   }
 
+  // A keyboard "click" has no position (detail 0): counted, not placed.
   document.addEventListener(
     'click',
     (event) => {
       const card = (event.target as Element | null)?.closest<HTMLElement>('[data-card]');
-      if (card?.dataset.card) tracker.tap(card.dataset.card);
+      if (!card?.dataset.card) return;
+      const placed = event.detail > 0 ? pointIn(card.getBoundingClientRect(), event.clientX, event.clientY) : null;
+      tracker.tap(card.dataset.card, placed);
     },
     { capture: true }
+  );
+
+  // Taps on no card (the photo, the name, empty space). pointerup, not click:
+  // iOS sends no click for a tap on something that isn't a link or button,
+  // and a touch that turns into a scroll ends in pointercancel instead.
+  const column = document.querySelector<HTMLElement>('main') ?? document.body;
+  document.addEventListener(
+    'pointerup',
+    (event) => {
+      if (event.button !== 0 || (event.target as Element | null)?.closest('[data-card]')) return;
+      tracker.miss(pointIn(column.getBoundingClientRect(), event.clientX, event.clientY));
+    },
+    { capture: true, passive: true }
   );
 
   let ticking = false;
@@ -92,9 +111,21 @@ const copyButtons = () => {
   });
 };
 
-try {
-  copyButtons();
-  track();
-} catch {
-  // the page works without any of this
+const heatmapMode = () => {
+  try {
+    return new URLSearchParams(location.search).has('heatmap');
+  } catch {
+    return false;
+  }
+};
+
+if (heatmapMode()) {
+  import('./links-heatmap').catch(() => undefined);
+} else {
+  try {
+    copyButtons();
+    track();
+  } catch {
+    // the page works without any of this
+  }
 }
