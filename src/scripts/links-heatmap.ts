@@ -125,7 +125,8 @@ function drawSpots(l: HTMLElement, d: HeatmapData) {
     p[i] = r;
     p[i + 1] = gg;
     p[i + 2] = b;
-    p[i + 3] = Math.min(220, 70 + a * 220);
+    // fade with the intensity itself: a floor here gave every blob a hard rim
+    p[i + 3] = Math.min(215, Math.round(Math.sqrt(a) * 255));
   }
   g.putImageData(img, 0, 0);
   if (!heat) {
